@@ -76,7 +76,7 @@ func (b *Broker) declare() error {
 	if err != nil {
 		return err
 	}
-	defer ch.Close()
+	defer func() { _ = ch.Close() }()
 
 	if err := declareExchangesOn(ch); err != nil {
 		return err
@@ -94,7 +94,7 @@ func declareExchanges(conn *amqp.Connection) error {
 	if err != nil {
 		return err
 	}
-	defer ch.Close()
+	defer func() { _ = ch.Close() }()
 	return declareExchangesOn(ch)
 }
 
@@ -198,7 +198,7 @@ func (b *Broker) consumeOnce(ctx context.Context, queue string, prefetch int, ha
 	if err != nil {
 		return err
 	}
-	defer ch.Close()
+	defer func() { _ = ch.Close() }()
 
 	if err := ch.Qos(prefetch, 0, false); err != nil {
 		return err

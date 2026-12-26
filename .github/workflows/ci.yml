@@ -32,7 +32,7 @@ jobs:
         run: make coverage
 
       - name: Coverage report
-        if: always()
+        if: always() && hashFiles('coverage.out') != ''
         run: |
           go tool cover -html=coverage.out -o coverage.html
           {
@@ -49,7 +49,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('coverage.out') != ''
         with:
           name: coverage-report
           path: |

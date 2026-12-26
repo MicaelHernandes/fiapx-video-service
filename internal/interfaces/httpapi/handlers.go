@@ -93,7 +93,7 @@ func (h *Handlers) uploadOne(ctx context.Context, owner domain.Owner, header *mu
 	if err != nil {
 		return nil, err
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	return h.upload.Execute(ctx, application.UploadVideoInput{
 		Owner:        owner,
@@ -123,7 +123,7 @@ func (h *Handlers) Download(w http.ResponseWriter, r *http.Request) {
 		writeDomainError(w, err)
 		return
 	}
-	defer download.Content.Close()
+	defer func() { _ = download.Content.Close() }()
 
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", `attachment; filename="`+download.FileName+`"`)

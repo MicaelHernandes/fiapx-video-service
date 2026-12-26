@@ -163,7 +163,7 @@ func (w *world) failureReasonShouldBe(reason string) error {
 
 func (w *world) downloadRefused(name string) error {
 	if _, err := w.download.Execute(w.ctx, w.owner.ID, w.videos[name]); !errors.Is(err, domain.ErrVideoNotReady) {
-		return fmt.Errorf("expected download refusal, got %v", err)
+		return fmt.Errorf("expected download refusal, got %w", err)
 	}
 	return nil
 }
@@ -181,7 +181,7 @@ func (w *world) listingHas(expected int) error {
 
 func (w *world) rejectedAsInvalidFormat() error {
 	if !errors.Is(w.lastErr, domain.ErrUnsupportedFormat) {
-		return fmt.Errorf("expected unsupported format, got %v", w.lastErr)
+		return fmt.Errorf("expected unsupported format, got %w", w.lastErr)
 	}
 	return nil
 }

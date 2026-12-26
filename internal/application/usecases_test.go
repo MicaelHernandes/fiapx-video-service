@@ -236,7 +236,7 @@ func TestDownloadZip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer download.Content.Close()
+	defer func() { _ = download.Content.Close() }()
 	body, _ := io.ReadAll(download.Content)
 	if download.FileName != "holiday_frames.zip" || string(body) != "zip" {
 		t.Errorf("download = %s %q", download.FileName, body)
